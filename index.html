@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incidentalome surrénalien — conduite à tenir (radiologie)</title>
+<style>
+  :root{
+    --ink:#12262e;        /* texte principal */
+    --ink-soft:#46606a;   /* texte secondaire */
+    --line:#d4ddde;       /* filets */
+    --bg:#f3f6f5;         /* fond page */
+    --card:#ffffff;
+    --teal:#0f6e72;       /* primaire clinique */
+    --teal-d:#0a4f52;
+    --benin:#1f7a4d;      --benin-bg:#e9f5ee;
+    --surv:#9a6b08;       --surv-bg:#fbf2dd;
+    --expert:#b4560f;     --expert-bg:#fbeede;
+    --chir:#a4262c;       --chir-bg:#fbe9ea;
+    --neutral:#566b73;    --neutral-bg:#eef2f2;
+    --focus:#0f6e72;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--sans);color:var(--ink);background:var(--bg);
+    line-height:1.5;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:24px 18px 60px;}
+
+  /* ---- En-tête ---- */
+  header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px;}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0 0 6px;}
+  h1{font-size:23px;line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing:-.01em;}
+  .sub{font-size:14px;color:var(--ink-soft);margin:0;}
+  .src{font-size:12px;color:var(--ink-soft);margin-top:10px;}
+  .src a{color:var(--teal-d);}
+
+  .disclaimer{
+    margin-top:14px;font-size:12.5px;color:var(--ink-soft);
+    background:var(--neutral-bg);border:1px solid var(--line);
+    border-radius:8px;padding:10px 12px;
+  }
+  .disclaimer strong{color:var(--ink);}
+
+  /* ---- Fil décisionnel (signature) ---- */
+  .trail{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;min-height:4px;}
+  .trail .crumb{
+    font-size:11.5px;font-family:var(--mono);background:var(--card);
+    border:1px solid var(--line);border-left:3px solid var(--teal);
+    border-radius:5px;padding:4px 8px;color:var(--ink-soft);
+  }
+  .trail .crumb b{color:var(--ink);font-weight:600;}
+
+  /* ---- Carte question ---- */
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:22px 20px;box-shadow:0 1px 2px rgba(18,38,46,.04);
+  }
+  .qnum{font-family:var(--mono);font-size:12px;color:var(--teal);font-weight:700;}
+  .q{font-size:18px;font-weight:600;margin:6px 0 4px;letter-spacing:-.01em;}
+  .help{font-size:13.5px;color:var(--ink-soft);margin:0 0 16px;}
+  .help .uh{font-family:var(--mono);}
+
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    font:inherit;font-size:15px;color:var(--ink);cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:9px;
+    padding:13px 15px;transition:border-color .12s,background .12s,transform .05s;
+  }
+  .opt:hover{border-color:var(--teal);background:#f6fbfb;}
+  .opt:active{transform:translateY(1px);}
+  .opt:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+  .opt .pick{
+    flex:0 0 auto;width:14px;height:14px;border-radius:50%;
+    border:2px solid var(--teal);
+  }
+  .opt b{font-family:var(--mono);font-weight:600;}
+
+  /* ---- Résultat ---- */
+  .result{border-radius:12px;border:1px solid var(--line);overflow:hidden;}
+  .result .band{padding:6px 20px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;}
+  .result .body{background:var(--card);padding:20px;}
+  .result h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em;}
+  .result .lead{font-size:14px;color:var(--ink-soft);margin:0 0 14px;}
+  .actions-title{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:0 0 8px;}
+  ul.acts{margin:0 0 4px;padding:0;list-style:none;}
+  ul.acts li{position:relative;padding:7px 0 7px 22px;font-size:14.5px;border-top:1px solid var(--line);}
+  ul.acts li:first-child{border-top:none;}
+  ul.acts li::before{content:"";position:absolute;left:4px;top:14px;width:7px;height:7px;border-radius:50%;background:currentColor;}
+  .note{margin-top:14px;font-size:13px;color:var(--ink-soft);background:var(--neutral-bg);border-radius:8px;padding:11px 13px;}
+  .note .uh{font-family:var(--mono);}
+
+  /* couleurs par orientation */
+  .r-benin .band{background:var(--benin);} .r-benin{border-color:#bfe2cd;} .r-benin h2,.r-benin ul.acts li{color:var(--benin);}
+  .r-surv .band{background:var(--surv);} .r-surv{border-color:#ecd9a6;} .r-surv h2,.r-surv ul.acts li{color:var(--surv);}
+  .r-expert .band{background:var(--expert);} .r-expert{border-color:#ecc9a3;} .r-expert h2,.r-expert ul.acts li{color:var(--expert);}
+  .r-chir .band{background:var(--chir);} .r-chir{border-color:#ecbcc0;} .r-chir h2,.r-chir ul.acts li{color:var(--chir);}
+  .r-neutral .band{background:var(--neutral);} .r-neutral h2,.r-neutral ul.acts li{color:var(--neutral);}
+  ul.acts li{color:var(--ink);} /* texte lisible, puce colorée via h2 inherit override below */
+  .result .body ul.acts li{color:var(--ink);}
+  .result .body ul.acts li::before{background:var(--bullet,#0f6e72);}
+  .r-benin .body ul.acts li::before{background:var(--benin);}
+  .r-surv .body ul.acts li::before{background:var(--surv);}
+  .r-expert .body ul.acts li::before{background:var(--expert);}
+  .r-chir .body ul.acts li::before{background:var(--chir);}
+  .r-neutral .body ul.acts li::before{background:var(--neutral);}
+
+  /* ---- Pied / contrôles ---- */
+  .controls{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  .btn{
+    font:inherit;font-size:14px;cursor:pointer;border-radius:8px;padding:10px 16px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+  }
+  .btn:hover{border-color:var(--teal);}
+  .btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}
+  .btn-primary{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .btn-primary:hover{background:var(--teal-d);border-color:var(--teal-d);}
+
+  .reco-min{margin-top:26px;font-size:12.5px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:14px;}
+  .reco-min summary{cursor:pointer;font-weight:600;color:var(--ink);}
+  .reco-min ul{margin:8px 0 0;padding-left:18px;}
+  .reco-min li{margin:4px 0;}
+
+  /* ---- Encart de saisie ---- */
+  .field{margin:0 0 17px;}
+  .field > label{display:block;font-size:13px;font-weight:600;margin:0 0 8px;color:var(--ink);}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  .seg button{font:inherit;font-size:14px;padding:9px 16px;background:var(--card);border:none;border-right:1px solid var(--line);cursor:pointer;color:var(--ink-soft);}
+  .seg button:last-child{border-right:none;}
+  .seg button.on{background:var(--teal);color:#fff;}
+  .seg button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;}
+  .numwrap{display:flex;align-items:center;gap:9px;}
+  .numwrap input{font:inherit;font-size:15px;width:110px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);}
+  .numwrap input:focus-visible{outline:2px solid var(--focus);outline-offset:1px;}
+  .numwrap .unit{font-size:13px;color:var(--ink-soft);font-family:var(--mono);}
+  .field.is-disabled{opacity:.4;pointer-events:none;}
+  .err{color:var(--chir);font-size:12.5px;margin-top:6px;min-height:1.1em;}
+
+  /* ---- Cases à cocher (signes de malignité) ---- */
+  .checks{display:flex;flex-direction:column;gap:9px;}
+  .chk{display:flex;align-items:center;gap:11px;font-size:14.5px;cursor:pointer;
+    border:1px solid var(--line);border-radius:9px;padding:12px 14px;transition:border-color .12s,background .12s;}
+  .chk:hover{border-color:var(--teal);background:#f6fbfb;}
+  .chk:focus-within{outline:2px solid var(--focus);outline-offset:2px;}
+  .chk input{width:17px;height:17px;accent-color:var(--teal);cursor:pointer;flex:0 0 auto;}
+
+  /* ---- Blocs compte-rendu ---- */
+  .cr{margin-top:18px;display:flex;flex-direction:column;gap:14px;}
+  .cr-block{border:1px solid var(--line);border-radius:9px;overflow:hidden;}
+  .cr-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--neutral-bg);padding:8px 12px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);}
+  .cr-head .copy{font:inherit;font-size:12px;text-transform:none;letter-spacing:0;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 11px;color:var(--teal-d);}
+  .cr-head .copy:hover{border-color:var(--teal);}
+  .cr-head .copy.ok{color:var(--benin);border-color:var(--benin);}
+  .cr-text{padding:13px 14px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;background:var(--card);color:var(--ink);}
+
+  @media (max-width:480px){ h1{font-size:20px;} .q{font-size:16.5px;} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;} }
+  @media print{
+    body{background:#fff;} .controls,.opts,.trail,.step{display:none;}
+    .result{box-shadow:none;} .cr-head .copy{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Aide à la décision · Radiologie</p>
+    <h1>Incidentalome surrénalien : conduite à tenir</h1>
+    <p class="sub">Découverte fortuite d'une masse surrénalienne unilatérale sur un scanner non dédié.</p>
+    <p class="src">D'après Seow et al., « Washed up: the end of an era for adrenal incidentaloma CT » (Insights Imaging 2025), les recommandations ESE 2023 et la synthèse Radiology Assistant (2026).
+      <a href="https://radiologyassistant.nl/abdomen/adrenals/lesion-characterization-1" target="_blank" rel="noopener">Source</a>
+    </p>
+    <div class="disclaimer">
+      <strong>Outil d'aide, non décisionnel.</strong> Il restitue un algorithme publié et ne remplace ni le jugement du
+      clinicien ni la concertation pluridisciplinaire (RCP). La caractérisation finale relève du médecin responsable.
+    </div>
+  </header>
+
+  <div class="trail" id="trail" aria-live="polite"></div>
+  <div id="stage"></div>
+
+  <div class="controls" id="controls"></div>
+
+  <details class="reco-min">
+    <summary>Rappel — bilan de 1re intention pour tout incidentalome</summary>
+    <ul>
+      <li>Biologie : glycémie à jeun, kaliémie.</li>
+      <li>Freinage minute (1&nbsp;mg de dexaméthasone) pour dépister une sécrétion de cortisol infraclinique.</li>
+      <li>Si HTA et/ou hypokaliémie : rapport aldostérone/rénine (hyperaldostéronisme primaire).</li>
+      <li>Si signes de virilisation : dosage des androgènes.</li>
+      <li>Métanéphrines si suspicion de phéochromocytome (à exclure avant toute biopsie).</li>
+      <li>Croissance significative = augmentation ≥ 5&nbsp;mm ou &gt; 20&nbsp;% du grand axe sur 6–12 mois.</li>
+      <li>Patient avec cancer connu : la lésion n'est plus un incidentalome « vrai » — approche individualisée, TEP-FDG le plus souvent (métastase possible).</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+/* ====== Logique de l'algorithme ====== */
+const answers = {}; // eligible, side, sizeMm, acq, densityUH, invasion, homog
+const history = []; // pile des étapes pour le bouton "Précédent"
+
+/* helpers de tranche */
+const isGe4 = ()=> answers.sizeMm >= 40;   // ≥ 4 cm
+const isGt6 = ()=> answers.sizeMm > 60;    // > 6 cm
+
+/* Signes francs de malignité (cases à cocher de l'étape dédiée) */
+const SIGNS = [
+  { v:"graisse",   label:"Infiltration de la graisse péri-surrénalienne", phrase:"une infiltration de la graisse péri-surrénalienne" },
+  { v:"voisinage", label:"Envahissement des structures de voisinage",     phrase:"un envahissement des structures de voisinage" },
+  { v:"vasc",      label:"Bourgeon / thrombus tumoral vasculaire",        phrase:"un bourgeon tumoral vasculaire" },
+  { v:"adp",       label:"Adénopathie(s) rétropéritonéale(s) suspecte(s)", phrase:"des adénopathies rétropéritonéales suspectes" },
+  { v:"meta",      label:"Suspicion de localisation(s) secondaire(s)",     phrase:"des éléments faisant suspecter des localisations secondaires" }
+];
+
+/* ---- Étapes (boutons) ---- */
+const STEPS = {
+  eligible:{
+    q:"S'agit-il d'un incidentalome « vrai » ?",
+    help:"Les 4 critères : masse <span class='uh'>&gt; 1 cm</span> · découverte fortuite (imagerie faite pour une autre raison) · asymptomatique (pas de signe endocrinien/surrénalien) · <strong>sans antécédent, actuel ou passé, de cancer extra-surrénalien</strong>.",
+    opts:[
+      {label:"Oui — les 4 critères sont réunis", val:"oui", next:"mesures"},
+      {label:"Non — cancer connu, symptômes, exploration surrénalienne, ou ≤ 1 cm", val:"non", next:()=>result("OUT")}
+    ],
+    set:v=>answers.eligible=v
+  },
+  homog:{
+    q:"Aspect de la lésion ?",
+    help:"L'hétérogénéité (clichés injectés ou non) va à l'encontre d'un adénome simple : c'est un critère péjoratif jusqu'à preuve du contraire.",
+    opts:[
+      {label:"Homogène", val:"homo", next:()=>routeHomogene()},
+      {label:"Hétérogène", val:"hetero", next:()=>result("HETERO")}
+    ],
+    set:v=>answers.homog=v
+  }
+};
+
+/* Aiguillage de la branche homogène — seuils 2026 (Seow et al.) */
+function routeHomogene(){
+  if(answers.acq === "non"){ return result("INCOMPLETE"); }
+  const uh = answers.densityUH, mm = answers.sizeMm;
+  if(uh <= 10) return result("BENIN");                 // bénin, toute taille
+  if(uh <= 20) return result(mm < 40 ? "BENIN" : "LIKELY");
+  if(uh <= 40) return result(mm < 40 ? "LIKELY" : "HIGHER");
+  return result("HIGHER");                             // > 40 UH = inquiétant, toute taille
+}
+
+/* ---- Résultats (affichage à l'écran) — reco 2026 ---- */
+const RESULTS = {
+  OUT:{ cls:"r-neutral", band:"Hors algorithme", title:"Situation hors du champ de cet algorithme",
+    lead:"Cet arbre concerne l'incidentalome « vrai » (fortuit, asymptomatique, sans cancer connu). Le contexte décrit relève d'une autre démarche.",
+    acts:[
+      "Antécédent de cancer extra-surrénalien : approche individualisée, RCP et TEP-FDG le plus souvent (une métastase est possible).",
+      "Symptômes ou exploration surrénalienne/endocrinienne : démarche dédiée (HTA, hypersécrétion, phéochromocytome).",
+      "Lésion ≤ 1 cm : en dehors de la définition de l'incidentalome."
+    ] },
+
+  INVASION:{ cls:"r-chir", band:"Risque élevé", title:"Signes francs de malignité",
+    lead:"Envahissement local et/ou métastases : quelle que soit la taille, prise en charge spécialisée.",
+    acts:[
+      "Présentation en RCP de centre expert.",
+      "Bilan d'extension ; prise en charge si possible chirurgicale et carcinologique.",
+      "Bilan hormonal de 1re intention (phéochromocytome à exclure avant tout geste)."
+    ] },
+
+  BENIN:{ cls:"r-benin", band:"Bénin", title:"Lésion bénigne — aucun suivi",
+    lead:"Critères de bénignité réunis (≤ 20 UH pour une lésion homogène < 4 cm ; ≤ 10 UH quelle que soit la taille).",
+    acts:[
+      "Aucune imagerie complémentaire ni surveillance radiologique (si la lésion est non sécrétante).",
+      "Le wash-out CT n'est plus recommandé dans ce contexte.",
+      "Bilan hormonal de 1re intention pour écarter une sécrétion infraclinique."
+    ] },
+
+  LIKELY:{ cls:"r-surv", band:"Probablement bénin · surveillance", title:"Probablement bénin — contrôle à 6–12 mois",
+    lead:"Lésion homogène sans signe inquiétant, mais ne remplissant pas tous les critères de bénignité.",
+    acts:[
+      "Contrôle d'imagerie à 6–12 mois (TDM sans injection ou IRM).",
+      "Croissance significative (≥ 5 mm ou > 20 % du grand axe) → RCP ; stabilité → arrêt du suivi.",
+      "Bilan hormonal de 1re intention."
+    ],
+    note:()=> (answers.densityUH > 20 && answers.densityUH <= 30 && answers.sizeMm < 40)
+      ? "Zone <span class='uh'>21–30 UH</span> : une IRM de déplacement chimique ou un scanner spectral peut aider à caractériser la lésion d'emblée."
+      : null },
+
+  HIGHER:{ cls:"r-chir", band:"Risque élevé", title:"Risque élevé — RCP de centre expert",
+    lead:"Densité élevée et/ou grande taille : risque de non-bénignité.",
+    acts:[
+      "Présentation en RCP de centre expert ; prise en charge le plus souvent chirurgicale.",
+      "Bilan d'extension selon le contexte (TEP-FDG, IRM).",
+      "Bilan hormonal de 1re intention (phéochromocytome à exclure)."
+    ] },
+
+  HETERO:{ cls:"r-chir", band:"Risque élevé · hétérogène", title:"Lésion hétérogène — risque élevé",
+    lead:"L'hétérogénéité (nécrose, kystisation, hémorragie) est un signe inquiétant, quelle que soit la taille.",
+    acts:[
+      "Présentation en RCP de centre expert.",
+      "Évaluation chirurgicale ; bilan d'extension selon le contexte.",
+      "Bilan hormonal de 1re intention (phéochromocytome à exclure)."
+    ] },
+
+  INCOMPLETE:{ cls:"r-surv", band:"Caractérisation incomplète", title:"Densité spontanée non disponible",
+    lead:"Lésion homogène sans signe de malignité, mais explorée sur un examen injecté seul : la densité spontanée n'est pas mesurable.",
+    acts:[
+      "Compléter par une acquisition TDM sans injection, ou un scanner spectral (densité virtuelle sans contraste).",
+      "Alternative : IRM de déplacement chimique.",
+      "Bilan hormonal de 1re intention."
+    ] }
+};
+
+/* ---- Texte de compte-rendu (Résultats + Conclusion) — reco 2026 ---- */
+const CR = {
+  INVASION:{
+    label:()=>"présentant des signes francs de malignité (envahissement de voisinage et/ou suspicion de localisations secondaires).",
+    conduite:()=>"quelle que soit la taille, présentation en RCP de centre expert en vue d'un bilan d'extension et d'une prise en charge si possible chirurgicale. Un bilan hormonal de première intention est recommandé, le phéochromocytome devant être exclu avant tout geste."
+  },
+  BENIN:{
+    label:()=> (answers.densityUH <= 10)
+      ? "homogène, de densité spontanée à "+answers.densityUH+" UH (≤ 10 UH) : critères de bénignité réunis (adénome riche en lipides)."
+      : "homogène, < 4 cm, de densité spontanée à "+answers.densityUH+" UH (≤ 20 UH) : critères de bénignité réunis (adénome, le plus souvent pauvre en lipides).",
+    conduite:()=>"en l'absence de sécrétion, aucune imagerie complémentaire ni surveillance radiologique n'est nécessaire. Un bilan hormonal de première intention (freinage minute à la dexaméthasone, kaliémie) est recommandé."
+  },
+  LIKELY:{
+    label:()=> (answers.densityUH <= 20)
+      ? "homogène, ≥ 4 cm, de densité spontanée à "+answers.densityUH+" UH (11–20 UH) : lésion probablement bénigne."
+      : "homogène, < 4 cm, de densité spontanée à "+answers.densityUH+" UH (> 20 UH) : lésion probablement bénigne, de nature indéterminée.",
+    conduite:()=>"contrôle d'imagerie à 6–12 mois (TDM sans injection ou IRM). Une croissance significative (≥ 5 mm ou > 20 % du grand axe) justifie une RCP ; la stabilité autorise l'arrêt du suivi. Un bilan hormonal de première intention est recommandé."
+      + ((answers.densityUH > 20 && answers.densityUH <= 30 && answers.sizeMm < 40) ? " Une IRM de déplacement chimique ou un scanner spectral peut aider à caractériser la lésion." : "")
+  },
+  HIGHER:{
+    label:()=> (answers.densityUH > 40)
+      ? "homogène, de densité spontanée élevée à "+answers.densityUH+" UH (> 40 UH) : aspect inquiétant."
+      : "≥ 4 cm, homogène, de densité spontanée à "+answers.densityUH+" UH (> 20 UH) : risque de non-bénignité élevé.",
+    conduite:()=>"présentation en RCP de centre expert, prise en charge le plus souvent chirurgicale ; bilan d'extension selon le contexte (TEP-FDG, IRM). Un bilan hormonal de première intention est recommandé (phéochromocytome à exclure)."
+  },
+  HETERO:{
+    label:()=>"hétérogène (nécrose, kystisation ou hémorragie) : caractère inquiétant, quelle que soit la taille.",
+    conduite:()=>"présentation en RCP de centre expert en vue d'une évaluation chirurgicale et d'un bilan d'extension. Un bilan hormonal de première intention est recommandé (phéochromocytome à exclure avant tout geste)."
+  },
+  INCOMPLETE:{
+    label:()=>"homogène, sans signe de malignité, mais explorée sans acquisition sans injection : la densité spontanée n'est pas mesurable.",
+    conduite:()=>"caractérisation à compléter par une acquisition TDM sans injection, un scanner spectral (densité virtuelle sans contraste) ou une IRM de déplacement chimique. Un bilan hormonal de première intention est recommandé."
+  }
+};
+
+function frCote(){ return answers.side === "d" ? "droite" : "gauche"; }
+function descDensite(){
+  return answers.acq === "oui"
+    ? `de densité spontanée mesurée à ${answers.densityUH} UH`
+    : "non caractérisée en densité spontanée (pas d'acquisition sans injection)";
+}
+/* énumération « a, b et c » */
+function frList(arr){
+  if(arr.length === 0) return "";
+  if(arr.length === 1) return arr[0];
+  return arr.slice(0,-1).join(", ") + " et " + arr[arr.length-1];
+}
+function voisinageSuspect(){
+  const phrases = SIGNS.filter(s=>(answers.signs||[]).includes(s.v)).map(s=>s.phrase);
+  return phrases.length
+    ? "On note " + frList(phrases) + "."
+    : "On note des signes d'agressivité locale.";
+}
+function buildCR(key){
+  if(key === "OUT" || !CR[key]) return null;
+  const cote = frCote(), mm = answers.sizeMm;
+  const invasion = (key === "INVASION");
+  let aspect;
+  if(invasion) aspect = "aux contours irréguliers";
+  else if(answers.homog === "homo") aspect = "homogène, à contours réguliers";
+  else aspect = "hétérogène, aux contours mal limités";
+  const voisinage = invasion
+    ? voisinageSuspect()
+    : "Absence d'infiltration de la graisse péri-surrénalienne ni d'envahissement des structures de voisinage. Pas d'adénopathie rétropéritonéale de taille significative.";
+  const res = `Masse de la surrénale ${cote}, de découverte fortuite, mesurée à ${mm} mm de grand axe, ${aspect}, ${descDensite()}. ${voisinage} Surrénale controlatérale d'aspect normal.`;
+  const lab = (typeof CR[key].label === "function") ? CR[key].label() : CR[key].label;
+  const concl = `Incidentalome de la surrénale ${cote}, mesuré à ${mm} mm, ${lab}\nConduite à tenir (reco 2026, d'après Seow et al.) : ${CR[key].conduite()}`;
+  return { res, concl };
+}
+
+/* ====== Rendu ====== */
+const stage = document.getElementById("stage");
+const trailEl = document.getElementById("trail");
+const controls = document.getElementById("controls");
+
+function trailLabel(h){
+  if(h.step === "mesures"){
+    const c = answers.side === "d" ? "Surrénale droite" : "Surrénale gauche";
+    const d = answers.acq === "oui" ? `${answers.densityUH} UH` : "densité spont. n/d";
+    return `${c} · ${answers.sizeMm} mm · ${d}`;
+  }
+  if(h.step === "invasion"){
+    const n = (answers.signs||[]).length;
+    return n ? `${n} signe${n>1?"s":""} de malignité` : "Aucun signe franc";
+  }
+  return h.label;
+}
+function trailQuestion(h){
+  if(h.step === "mesures") return "Mesures";
+  if(h.step === "invasion") return "Signes de malignité";
+  return STEPS[h.step].q.replace(/\s*\?$/,"");
+}
+function renderTrail(){
+  trailEl.innerHTML = history.map(h=>
+    `<span class="crumb">${trailQuestion(h)} : <b>${trailLabel(h)}</b></span>`).join("");
+}
+
+function showStep(id){
+  if(id === "mesures"){ showMesures(); return; }
+  if(id === "invasion"){ showInvasion(); return; }
+  const s = STEPS[id];
+  stage.innerHTML = `
+    <div class="step">
+      <span class="qnum">Étape ${history.length + 1}</span>
+      <p class="q">${s.q}</p>
+      ${s.help?`<p class="help">${s.help}</p>`:""}
+      <div class="opts" role="group">
+        ${s.opts.map((o,i)=>`
+          <button class="opt" data-i="${i}">
+            <span class="pick" aria-hidden="true"></span>
+            <span>${o.label}</span>
+          </button>`).join("")}
+      </div>
+    </div>`;
+  stage.querySelectorAll(".opt").forEach(btn=>{
+    btn.addEventListener("click",()=>choose(id, +btn.dataset.i));
+  });
+  renderControls(false);
+  const first = stage.querySelector(".opt"); if(first) first.focus();
+}
+
+/* ---- Encart de mesures ---- */
+function showMesures(){
+  const side = answers.side || "";
+  const size = (answers.sizeMm ?? "");
+  const acq  = answers.acq || "";
+  const uh   = (answers.densityUH ?? "");
+  const densDisabled = acq !== "oui";
+  stage.innerHTML = `
+    <div class="step">
+      <span class="qnum">Étape ${history.length + 1}</span>
+      <p class="q">Mesures et caractérisation initiale</p>
+      <p class="help">Ces valeurs renseignent automatiquement le compte-rendu généré en fin de parcours.</p>
+
+      <div class="field">
+        <label>Côté</label>
+        <div class="seg" id="seg-side" role="group" aria-label="Côté">
+          <button type="button" data-v="d" class="${side==='d'?'on':''}">Surrénale droite</button>
+          <button type="button" data-v="g" class="${side==='g'?'on':''}">Surrénale gauche</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="in-size">Plus grand axe</label>
+        <div class="numwrap">
+          <input id="in-size" type="number" min="0" step="1" inputmode="numeric" value="${size}" placeholder="ex. 28">
+          <span class="unit">mm</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Acquisition sans injection disponible ?</label>
+        <div class="seg" id="seg-acq" role="group" aria-label="Acquisition sans injection">
+          <button type="button" data-v="oui" class="${acq==='oui'?'on':''}">Oui</button>
+          <button type="button" data-v="non" class="${acq==='non'?'on':''}">Non (injecté seul)</button>
+        </div>
+      </div>
+
+      <div class="field ${densDisabled?'is-disabled':''}" id="field-dens">
+        <label for="in-uh">Densité spontanée</label>
+        <div class="numwrap">
+          <input id="in-uh" type="number" step="1" inputmode="numeric" value="${uh}" placeholder="ex. 6" ${densDisabled?'disabled':''}>
+          <span class="unit">UH</span>
+        </div>
+      </div>
+
+      <div class="err" id="mes-err" aria-live="polite"></div>
+      <div class="controls" style="margin-top:4px;">
+        <button class="btn btn-primary" id="mes-continue">Continuer</button>
+      </div>
+    </div>`;
+
+  // côté
+  stage.querySelectorAll("#seg-side button").forEach(b=>{
+    b.addEventListener("click",()=>{
+      answers.side=b.dataset.v;
+      stage.querySelectorAll("#seg-side button").forEach(x=>x.classList.toggle("on",x===b));
+    });
+  });
+  // acquisition
+  stage.querySelectorAll("#seg-acq button").forEach(b=>{
+    b.addEventListener("click",()=>{
+      answers.acq=b.dataset.v;
+      stage.querySelectorAll("#seg-acq button").forEach(x=>x.classList.toggle("on",x===b));
+      const dens=document.getElementById("field-dens");
+      const inp=document.getElementById("in-uh");
+      const off = answers.acq!=="oui";
+      dens.classList.toggle("is-disabled",off);
+      inp.disabled=off;
+      if(off) inp.value="";
+    });
+  });
+  document.getElementById("mes-continue").addEventListener("click",submitMesures);
+  renderControls(false);
+}
+
+function submitMesures(){
+  const err=document.getElementById("mes-err");
+  const sizeVal=parseFloat(document.getElementById("in-size").value);
+  const uhVal=parseFloat(document.getElementById("in-uh").value);
+  if(!answers.side){ err.textContent="Indiquez le côté de la lésion."; return; }
+  if(!(sizeVal>0)){ err.textContent="Saisissez une taille valide en millimètres."; return; }
+  if(!answers.acq){ err.textContent="Précisez si une acquisition sans injection est disponible."; return; }
+  if(answers.acq==="oui" && Number.isNaN(uhVal)){ err.textContent="Saisissez la densité spontanée en UH."; return; }
+  answers.sizeMm=sizeVal;
+  answers.densityUH = answers.acq==="oui" ? uhVal : null;
+  history.push({step:"mesures"});
+  renderTrail();
+  showStep("invasion");
+}
+
+/* ---- Panneau « signes francs de malignité » (cases à cocher) ---- */
+function showInvasion(){
+  const checked = answers.signs || [];
+  stage.innerHTML = `
+    <div class="step">
+      <span class="qnum">Étape ${history.length + 1}</span>
+      <p class="q">Signes francs de malignité</p>
+      <p class="help">Cochez les signes réellement observés. Le compte-rendu n'en retiendra que ceux-ci. En l'absence de signe, poursuivez : la lésion sera caractérisée sur la taille, l'aspect et la densité.</p>
+      <div class="checks" role="group" aria-label="Signes de malignité">
+        ${SIGNS.map(s=>`
+          <label class="chk">
+            <input type="checkbox" value="${s.v}" ${checked.includes(s.v)?"checked":""}>
+            <span>${s.label}</span>
+          </label>`).join("")}
+      </div>
+      <div class="controls" style="margin-top:16px;">
+        <button class="btn btn-primary" id="inv-continue">Continuer</button>
+      </div>
+    </div>`;
+  document.getElementById("inv-continue").addEventListener("click",submitInvasion);
+  renderControls(false);
+  const first = stage.querySelector("input[type=checkbox]"); if(first) first.focus();
+}
+
+function submitInvasion(){
+  const sel = [...stage.querySelectorAll(".checks input:checked")].map(i=>i.value);
+  answers.signs = sel;
+  history.push({step:"invasion"});
+  renderTrail();
+  if(sel.length) result("INVASION");
+  else showStep("homog");
+}
+
+function choose(stepId, i){
+  const s = STEPS[stepId];
+  const o = s.opts[i];
+  if(s.set) s.set(o.val);
+  history.push({step:stepId, label:o.label});
+  renderTrail();
+  if(typeof o.next === "function"){ o.next(); }
+  else { showStep(o.next); }
+}
+
+function result(key){
+  const r = RESULTS[key];
+  const note = (typeof r.note==="function") ? r.note() : (r.note||null);
+  const cr = buildCR(key);
+  const crHtml = cr ? `
+    <div class="cr">
+      <div class="cr-block">
+        <div class="cr-head"><span>Résultats — à coller dans le CR</span><button class="copy" data-k="res">Copier</button></div>
+        <div class="cr-text" id="cr-res">${cr.res}</div>
+      </div>
+      <div class="cr-block">
+        <div class="cr-head"><span>Conclusion — à coller dans le CR</span><button class="copy" data-k="concl">Copier</button></div>
+        <div class="cr-text" id="cr-concl">${cr.concl}</div>
+      </div>
+    </div>` : "";
+
+  stage.innerHTML = `
+    <div class="result ${r.cls}">
+      <div class="band">${r.band}</div>
+      <div class="body">
+        <h2>${r.title}</h2>
+        <p class="lead">${r.lead}</p>
+        <p class="actions-title">Conduite à tenir</p>
+        <ul class="acts">${r.acts.map(a=>`<li>${a}</li>`).join("")}</ul>
+        ${note?`<div class="note">${note}</div>`:""}
+        ${crHtml}
+      </div>
+    </div>`;
+
+  stage.querySelectorAll(".copy").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const el=document.getElementById(btn.dataset.k==="res"?"cr-res":"cr-concl");
+      copyText(el.textContent, btn);
+    });
+  });
+  renderControls(true);
+  trailEl.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+/* ---- Copie presse-papiers (robuste, y compris en file://) ---- */
+function copyText(text, btn){
+  const done=()=>{ const t="Copier"; btn.textContent="Copié ✓"; btn.classList.add("ok");
+    setTimeout(()=>{btn.textContent=t;btn.classList.remove("ok");},1500); };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  } else { fallbackCopy(text,done); }
+}
+function fallbackCopy(text, done){
+  const ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ document.execCommand("copy"); done(); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+function renderControls(isResult){
+  controls.innerHTML = "";
+  if(history.length){
+    const back = document.createElement("button");
+    back.className="btn"; back.textContent="← Précédent";
+    back.onclick=goBack; controls.appendChild(back);
+  }
+  if(isResult){
+    const print = document.createElement("button");
+    print.className="btn"; print.textContent="Imprimer la conclusion";
+    print.onclick=()=>window.print(); controls.appendChild(print);
+  }
+  if(history.length){
+    const restart = document.createElement("button");
+    restart.className="btn btn-primary"; restart.textContent="Recommencer";
+    restart.onclick=restartAll; controls.appendChild(restart);
+  }
+}
+
+function goBack(){
+  if(!history.length) return;
+  const last = history.pop();
+  renderTrail();
+  showStep(last.step);
+}
+function restartAll(){
+  history.length=0;
+  for(const k in answers) delete answers[k];
+  renderTrail();
+  showStep("eligible");
+}
+
+/* init */
+showStep("eligible");
+</script>
+</body>
+</html>
